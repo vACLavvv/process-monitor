@@ -1,0 +1,13 @@
+sudo tee /etc/systemd/system/test-monitor.timer > /dev/null <<'EOF'
+[Unit]
+Description=Run test_monitor.service every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+AccuracySec=1s
+Unit=test-monitor.service
+
+[Install]
+WantedBy=timers.target
+EOF

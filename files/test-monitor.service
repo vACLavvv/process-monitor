@@ -1,0 +1,9 @@
+sudo tee /etc/systemd/system/test-monitor.service > /dev/null <<'EOF'
+[Unit]
+Description=One-shot service to run test_monitor.sh
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/test_monitor.sh
+Nice=0
+EOF
